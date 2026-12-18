@@ -13,10 +13,6 @@ export function ScenarioPanel() {
   const applyScenario = useSim((s) => s.applyScenario);
   const clearScenario = useSim((s) => s.clearScenario);
   const setCompare = useSim((s) => s.setCompare);
-  const day = useSim((s) => s.snapshot.day);
-
-  // Reveal the outcome text after ~90 sim days have elapsed since the scenario was applied.
-  const diverged = day > 90;
 
   return (
     <div className="scenario-panel">
@@ -42,9 +38,6 @@ export function ScenarioPanel() {
             checked={compare}
             onChange={setCompare}
           />
-          {diverged && activeScenario.id !== "custom" && (
-            <p className="scenario-outcome">{activeScenario.outcome}</p>
-          )}
           <button className="btn ghost scenario-reset" onClick={clearScenario}>
             Reset to baseline
           </button>
@@ -59,14 +52,12 @@ export function ScenarioPanel() {
               key={preset.id}
               className={`scenario-card${active ? " active" : ""}`}
               onClick={() => applyScenario(preset)}
-              title={preset.hook}
             >
               <span className="scenario-card-icon">
                 <SpeciesIcon icon={preset.icon} size={18} />
               </span>
               <span className="scenario-card-text">
                 <span className="scenario-card-name">{preset.name}</span>
-                <span className="scenario-card-hook">{preset.hook}</span>
               </span>
             </button>
           );

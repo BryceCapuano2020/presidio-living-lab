@@ -163,12 +163,6 @@ button {
   background-clip: text;
   color: transparent;
 }
-.brand-sub {
-  font-size: 11px;
-  color: var(--text-3);
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-}
 
 .clock {
   display: flex;
@@ -495,12 +489,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   font-weight: 700;
   letter-spacing: 0.3px;
 }
-.legend-sub {
-  display: block;
-  font-size: 11px;
-  color: var(--text-3);
-  margin-top: 2px;
-}
 .maplibregl-ctrl-bottom-right {
   margin-bottom: 6px;
 }
@@ -647,12 +635,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   color: var(--text-3);
   font-style: italic;
 }
-.popup-note {
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--text-3);
-  margin: 0 0 11px;
-}
 .popup-action {
   width: 100%;
   padding: 8px;
@@ -736,12 +718,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   font-size: 12.5px;
   font-style: italic;
   color: var(--text-3);
-}
-.insp-notes {
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--text-2);
-  margin: 14px 0 4px;
 }
 
 .insp-bignum {
@@ -1095,15 +1071,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   text-overflow: ellipsis;
 }
 
-.scenario-card-hook {
-  font-size: 11px;
-  font-style: italic;
-  color: var(--text-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 1px;
-}
 
 .scenario-banner {
   margin: 12px 0 0;
@@ -1142,13 +1109,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   color: var(--text);
 }
 
-.scenario-outcome {
-  font-size: 11.5px;
-  line-height: 1.55;
-  font-style: italic;
-  color: var(--text-2);
-  margin: 8px 0 0;
-}
 
 .affects-chips {
   display: flex;
@@ -1641,12 +1601,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   border-radius: 2px;
 }
 
-.valid-verdict {
-  font-size: 11.5px;
-  line-height: 1.55;
-  color: var(--text);
-  margin: 8px 0 6px;
-}
 .valid-sources {
   font-size: 10px;
   line-height: 1.5;
@@ -1901,10 +1855,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   flex-wrap: wrap;
 }
 
-.fw-legend-sep {
-  padding-left: 18px;
-  border-left: 1px solid var(--line);
-}
 
 .fw-mig-key {
   display: inline-block;

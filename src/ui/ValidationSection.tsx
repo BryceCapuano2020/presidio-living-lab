@@ -93,20 +93,15 @@ function Body({ v }: { v: SpeciesValidation }) {
       <SeasonChart v={v} />
       <Legend v={v} />
 
-      <p className="valid-verdict">{v.verdict}</p>
-
       <p className="valid-sources">
-        Real observations within the Presidio bbox, by month of year, corrected for observer effort.
-        Sources:{" "}
         {OBSERVATIONS_META.sources.map((s, i) => (
           <span key={s.label}>
-            {i > 0 && " · "}
-            <a className="cite-link" href={s.url} target="_blank" rel="noreferrer" title={s.note}>
+            {i > 0 && " "}
+            <a className="cite-link" href={s.url} target="_blank" rel="noreferrer">
               {s.label}
             </a>
           </span>
-        ))}{" "}
-        · fetched {OBSERVATIONS_META.fetchedAt}.
+        ))}
       </p>
     </div>
   );
@@ -133,17 +128,17 @@ export function ValidationSection({ speciesId }: { speciesId: string }) {
   return (
     <CollapsibleSection
       key={`${speciesId}-validation`}
-      title="Model vs. real observations"
+      title="Observations"
       defaultOpen
       className="insp-collapsible"
     >
       {v === undefined ? (
         <div className="insp-section-inner">
-          <p className="insp-hint">Checking the model against real iNaturalist & GBIF records…</p>
+          <p className="insp-hint">Loading</p>
         </div>
       ) : v === null ? (
         <div className="insp-section-inner">
-          <p className="insp-hint">No occurrence records matched for this species.</p>
+          <p className="insp-hint">No records</p>
         </div>
       ) : (
         <Body v={v} />

@@ -39,7 +39,7 @@ export function PopulationChart({ series }: { series: ChartSeries[] }) {
   }, [series]);
 
   if (!paths.length) {
-    return <div className="chart-empty">Press play to begin — history will appear here.</div>;
+    return <div className="chart-empty">No history</div>;
   }
 
   return (

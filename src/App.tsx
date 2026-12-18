@@ -96,9 +96,6 @@ export default function App() {
           <MapView />
           <div className="map-legend">
             <span className="legend-title">Presidio of San Francisco</span>
-            <span className="legend-sub">
-              ~607 ha · hybrid population–agent model · live ecological math
-            </span>
           </div>
           {chartExpanded && <ChartView />}
           {view === 'foodweb' && <FoodWebView />}

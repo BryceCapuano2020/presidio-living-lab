@@ -209,7 +209,7 @@ export function ChartView() {
       {/* Header */}
       <div className="chart-view-header">
         <span className="chart-view-title">
-          Population history
+          Population
           {activeScenario && activeScenario.id !== "custom" && (
             <span className="chart-scenario-tag">{activeScenario.name}</span>
           )}
@@ -232,7 +232,7 @@ export function ChartView() {
           <button
             className="chart-close"
             onClick={() => setChartExpanded(false)}
-            title="Close chart (Esc)"
+            title="Close"
           >
             <CloseIcon size={18} />
           </button>
@@ -242,7 +242,7 @@ export function ChartView() {
       {/* Plot area + axes */}
       <div className="chart-plot" ref={containerRef}>
         {!hasData ? (
-          <div className="chart-empty">Press play to begin — history will appear here.</div>
+          <div className="chart-empty">No history</div>
         ) : svgW > 0 && svgH > 0 ? (
           <>
             <svg
@@ -413,7 +413,7 @@ export function ChartView() {
           </button>
         ))}
         {compare && baseline && (
-          <span className="chart-legend-note">solid = current · dashed = baseline</span>
+          <span className="chart-legend-note">Dashed: baseline</span>
         )}
       </div>
     </div>

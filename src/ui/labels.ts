@@ -31,6 +31,6 @@ export const KIND_LABEL: Record<FluxTerm["kind"], string> = {
   predation_gain: "Energy from",
   competition: "Competition with",
   human: "Human disturbance",
-  dispersal: "Dispersal between habitats",
-  migration: "Migration (arrivals − departures)",
+  dispersal: "Dispersal",
+  migration: "Migration",
 };

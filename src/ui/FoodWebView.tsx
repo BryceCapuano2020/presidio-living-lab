@@ -345,16 +345,16 @@ export function FoodWebView() {
         <div className="chart-toolbar fw-toolbar">
           <span className="fw-season">
             <SeasonIcon season={snapshot.season} size={14} />
-            {snapshot.season[0].toUpperCase() + snapshot.season.slice(1)} · Day {Math.round(snapshot.day)}
+            {snapshot.season[0].toUpperCase() + snapshot.season.slice(1)}, day {Math.round(snapshot.day)}
           </span>
           <button
             className={`fw-toggle-btn${showComp ? " active" : ""}`}
             onClick={() => setShowComp((v) => !v)}
-            title="Show resource-competition links"
+            title="Competition"
           >
             Competition
           </button>
-          <button className="chart-close" onClick={() => setView("map")} title="Back to map (Esc)">
+          <button className="chart-close" onClick={() => setView("map")} title="Back to map">
             <CloseIcon size={18} />
           </button>
         </div>
@@ -406,7 +406,7 @@ export function FoodWebView() {
             VEGETATION
           </text>
           <text className="fw-veg-sub" x={VB_W / 2} y={FLORA_Y + 56} textAnchor="middle">
-            seasonal productivity {Math.round(green * 100)}%
+            {Math.round(green * 100)}%
           </text>
           {FLORA_ANCHORS.map((a, i) => (
             <circle key={i} cx={a.x} cy={a.y} r={4} fill={VEG_COLOR} opacity={0.5 + green * 0.4} />
@@ -491,13 +491,8 @@ export function FoodWebView() {
 
       {/* Legend */}
       <div className="fw-legend">
-        <span><b style={{ color: "var(--text-2)" }}>Energy flows up</b> — vegetation → herbivores → mesopredators → coyote</span>
-        <span className="fw-legend-sep">edge width = live predation flux</span>
-        <span className="fw-legend-sep">
-          {running ? "moving dots = energy transfer" : "paused — press play to see energy flow"}
-        </span>
-        <span className="fw-legend-sep">
-          <span className="fw-mig-key" /> migratory
+        <span>
+          <span className="fw-mig-key" /> Migratory
         </span>
       </div>
     </div>

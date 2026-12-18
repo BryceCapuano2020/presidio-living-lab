@@ -178,8 +178,6 @@ export interface SpeciesValidation {
   sparse: boolean;
   /** Observed month-to-month counts mostly track observer effort, not abundance. */
   effortBiased: boolean;
-  /** Short, honest one-line interpretation for the UI. */
-  verdict: string;
 }
 
 function classOf(score: number): MatchClass {
@@ -259,34 +257,7 @@ export function getValidation(speciesId: string): SpeciesValidation | null {
     basis,
     sparse,
     effortBiased,
-    verdict: "",
   };
-  result.verdict = verdictFor(result);
   validationCache.set(speciesId, result);
   return result;
-}
-
-function verdictFor(v: SpeciesValidation): string {
-  const { primary } = v;
-  if (v.sparse) {
-    return `Only ${primary.n} record${primary.n === 1 ? "" : "s"} of this species in the park bbox — too few to test the model's seasonality against.`;
-  }
-  if (v.basis === "presence") {
-    const where = `recorded in ${primary.monthsPresent} of 12 months`;
-    if (v.effortBiased) {
-      return `Observed year-round (${where}); month-to-month counts track observer effort, so we test year-round presence rather than peak timing — which the model's steady resident matches.`;
-    }
-    if (v.score >= 0.6) {
-      return `Model and data agree: a year-round resident, ${where}, with no strong seasonal cycle.`;
-    }
-    return `Observations cluster in part of the year (${where}), yet the model treats this species as a steady resident — a known simplification.`;
-  }
-  // Seasonal species, judged on peak timing.
-  if (v.score >= 0.6) {
-    return "Strong agreement — the model reproduces the real seasonal timing observers record in the park.";
-  }
-  if (v.score >= 0.3) {
-    return "Partial agreement — the model captures the broad seasonal trend but not every month.";
-  }
-  return "Weak agreement — the model's predicted seasonal timing differs from what observers record here; migration timing is modeled as a single cosine pulse.";
 }
