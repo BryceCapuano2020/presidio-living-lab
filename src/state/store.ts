@@ -450,8 +450,6 @@ function customScenario(
   return {
     id: "custom",
     name: "Custom experiment",
-    hook: "Manual parameter overrides",
-    outcome: "Adjust any slider to explore how each parameter shapes the food web.",
     icon: "rodent",
     affects: [],
     patch: {

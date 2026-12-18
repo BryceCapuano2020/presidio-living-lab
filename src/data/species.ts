@@ -73,7 +73,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.1, source: LIT_VITALRATES },
     breedingPeakMonth: 3,
     breedingAmplitude: 0.6,
-    notes: "Keystone prey: the engine of the food web. Boom-bust grassland rodent that drives raptor, fox, and coyote numbers.",
   },
   {
     id: "deermouse",
@@ -90,7 +89,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.08, source: LIT_VITALRATES },
     breedingPeakMonth: 4,
     breedingAmplitude: 0.5,
-    notes: "Generalist granivore/omnivore; abundant across forest and scrub. Key secondary prey item.",
   },
   {
     id: "gopher",
@@ -107,7 +105,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.05, source: LIT_VITALRATES },
     breedingPeakMonth: 3,
     breedingAmplitude: 0.5,
-    notes: "Fossorial herbivore; an ecosystem engineer whose mounds turn soil. Staple of red-tailed hawk and coyote diets.",
   },
   {
     id: "foxsquirrel",
@@ -124,7 +121,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.04, source: LIT_VITALRATES },
     breedingPeakMonth: 2,
     breedingAmplitude: 0.4,
-    notes: "Introduced; thrives in the planted forest and around picnic areas (human food subsidy lowers its disturbance sensitivity).",
   },
   {
     id: "brushrabbit",
@@ -141,7 +137,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.25, source: LIT_VITALRATES },
     breedingPeakMonth: 3,
     breedingAmplitude: 0.6,
-    notes: "Coastal-scrub specialist; tied to restored dune and bluff habitat. Important prey for coyote, fox, and great horned owl.",
   },
   {
     id: "fencelizard",
@@ -158,7 +153,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.15, source: LIT_VITALRATES },
     breedingPeakMonth: 5,
     breedingAmplitude: 0.7,
-    notes: "Insectivorous lizard of sunny scrub and rock. Prey for hawks, foxes, and snakes; the 'lizard that reduces Lyme' in oak/scrub systems.",
   },
   {
     id: "salamander",
@@ -175,7 +169,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.12, source: LIT_VITALRATES },
     breedingPeakMonth: 0,
     breedingAmplitude: 0.5,
-    notes: "Lungless, fully terrestrial salamander; a forest-floor indicator of soil moisture. Sensitive to the dry summer and to forest loss.",
   },
   {
     id: "hummingbird",
@@ -192,7 +185,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.05, source: LIT_VITALRATES },
     breedingPeakMonth: 1,
     breedingAmplitude: 0.6,
-    notes: "Year-round resident nectarivore; an early (winter) breeder tied to flowering natives and garden plantings.",
   },
 
   // ---- Migratory birds (open populations: arrive/leave by season) ----
@@ -213,7 +205,6 @@ export const SPECIES: SpeciesParams[] = [
     breedingAmplitude: 0,
     dispersalRate: 10,
     migration: { peakMonth: 0, breadthMonths: 4.5, parkHigh: 450, parkLow: 8 },
-    notes: "Arctic-breeding shorebird that winters on the Bay. Hundreds probe the Crissy Marsh mudflats at low tide, then leave for the tundra in spring — a pure immigration/emigration signal.",
   },
   {
     id: "willet",
@@ -232,7 +223,6 @@ export const SPECIES: SpeciesParams[] = [
     breedingAmplitude: 0,
     dispersalRate: 10,
     migration: { peakMonth: 0, breadthMonths: 4.5, parkHigh: 120, parkLow: 4 },
-    notes: "A large, loud shorebird of the marsh edge and beach, present fall through spring. Breeds inland; only winters in the Presidio.",
   },
   {
     id: "bufflehead",
@@ -251,7 +241,6 @@ export const SPECIES: SpeciesParams[] = [
     breedingAmplitude: 0,
     dispersalRate: 10,
     migration: { peakMonth: 0, breadthMonths: 3, parkHigh: 60, parkLow: 0 },
-    notes: "A small diving duck that winters on Mountain Lake and the Bay and breeds in boreal Canada — absent the Presidio entirely each summer.",
   },
 
   // ---- Mesopredators ----
@@ -270,7 +259,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.45, source: LIT_VITALRATES },
     breedingPeakMonth: 3,
     breedingAmplitude: 0.5,
-    notes: "Native omnivore that climbs trees. Suppressed by coyotes (intraguild interactions) — a textbook mesopredator under apex control.",
   },
   {
     id: "raccoon",
@@ -287,7 +275,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.05, source: LIT_VITALRATES },
     breedingPeakMonth: 3,
     breedingAmplitude: 0.4,
-    notes: "Human-subsidized omnivore; raids wetlands and is a major nest/egg predator (a threat to reintroduced pond turtles and amphibians).",
   },
   {
     id: "skunk",
@@ -304,7 +291,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.08, source: LIT_VITALRATES },
     breedingPeakMonth: 2,
     breedingAmplitude: 0.4,
-    notes: "Insectivore/omnivore; also a nest predator. Coexists with the urban food web but is suppressed where coyotes are active.",
   },
   {
     id: "redtail",
@@ -321,7 +307,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.1, source: LIT_VITALRATES },
     breedingPeakMonth: 3,
     breedingAmplitude: 0.5,
-    notes: "Diurnal hunter of voles, gophers, and squirrels from forest-edge perches. Its numbers track the vole cycle.",
   },
   {
     id: "owl",
@@ -338,7 +323,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.12, source: LIT_VITALRATES },
     breedingPeakMonth: 0,
     breedingAmplitude: 0.5,
-    notes: "Nocturnal apex of the bird world; takes rabbits, rodents, and even skunks. Very early (mid-winter) nester in the historic forest.",
   },
 
   // ---- Apex ----
@@ -357,7 +341,6 @@ export const SPECIES: SpeciesParams[] = [
     humanSensitivity: { value: 0.2, source: PRESIDIO_WILDLIFE },
     breedingPeakMonth: 3,
     breedingAmplitude: 0.6,
-    notes: "Returned to the Presidio ~2002. The apex predator: it controls mesopredators and rodents and reshapes the whole community (trophic cascade).",
   },
 ];
 
@@ -366,55 +349,55 @@ export const SPECIES: SpeciesParams[] = [
 // per prey; efficiency = fraction of consumed prey converted to predator growth.
 export const INTERACTIONS: Interaction[] = [
   // Coyote — broad diet, top-down control
-  mkInt("coyote", "vole", 4e-4, 2e-4, 0.18, "Rodents are a coyote diet staple."),
-  mkInt("coyote", "gopher", 3e-4, 3e-4, 0.2, "Gophers dug from grassland."),
-  mkInt("coyote", "brushrabbit", 6e-4, 1.2e-3, 0.3, "Rabbits are high-value prey."),
-  mkInt("coyote", "foxsquirrel", 2e-4, 6e-4, 0.18, "Opportunistic in the forest edge."),
-  mkInt("coyote", "deermouse", 2e-4, 1.5e-4, 0.12, "Small but abundant prey."),
-  mkInt("coyote", "grayfox", 1.3e-3, 5e-3, 0.05, "Intraguild killing — coyotes suppress foxes more than they eat them."),
-  mkInt("coyote", "skunk", 1e-3, 4e-3, 0.08, "Occasional; skunk chemical defense limits intake."),
-  mkInt("coyote", "raccoon", 8e-4, 5e-3, 0.08, "Intraguild predation on smaller mesopredators."),
-  mkInt("coyote", "sandpiper", 1.2e-4, 4e-4, 0.12, "Coyotes hunt roosting shorebirds at Crissy."),
-  mkInt("coyote", "willet", 1e-4, 6e-4, 0.14, "Opportunistic on the marsh edge."),
+  mkInt("coyote", "vole", 4e-4, 2e-4, 0.18),
+  mkInt("coyote", "gopher", 3e-4, 3e-4, 0.2),
+  mkInt("coyote", "brushrabbit", 6e-4, 1.2e-3, 0.3),
+  mkInt("coyote", "foxsquirrel", 2e-4, 6e-4, 0.18),
+  mkInt("coyote", "deermouse", 2e-4, 1.5e-4, 0.12),
+  mkInt("coyote", "grayfox", 1.3e-3, 5e-3, 0.05),
+  mkInt("coyote", "skunk", 1e-3, 4e-3, 0.08),
+  mkInt("coyote", "raccoon", 8e-4, 5e-3, 0.08),
+  mkInt("coyote", "sandpiper", 1.2e-4, 4e-4, 0.12),
+  mkInt("coyote", "willet", 1e-4, 6e-4, 0.14),
 
   // Raptors take the wintering shorebirds/waterfowl
-  mkInt("redtail", "sandpiper", 2e-4, 3e-4, 0.1, "Hawks stoop on shorebird flocks."),
+  mkInt("redtail", "sandpiper", 2e-4, 3e-4, 0.1),
 
   // Gray fox
-  mkInt("grayfox", "vole", 6e-4, 3e-4, 0.2, "Voles dominate small-fox diets."),
-  mkInt("grayfox", "deermouse", 5e-4, 3e-4, 0.18, "Forest/scrub rodents."),
-  mkInt("grayfox", "fencelizard", 4e-4, 4e-4, 0.12, "Reptiles in warm months."),
-  mkInt("grayfox", "brushrabbit", 4e-4, 1.5e-3, 0.25, "Young rabbits in scrub."),
+  mkInt("grayfox", "vole", 6e-4, 3e-4, 0.2),
+  mkInt("grayfox", "deermouse", 5e-4, 3e-4, 0.18),
+  mkInt("grayfox", "fencelizard", 4e-4, 4e-4, 0.12),
+  mkInt("grayfox", "brushrabbit", 4e-4, 1.5e-3, 0.25),
 
   // Red-tailed hawk
-  mkInt("redtail", "vole", 1.2e-3, 4e-4, 0.18, "Primary prey; hawk numbers track voles."),
-  mkInt("redtail", "gopher", 9e-4, 6e-4, 0.2, "Surface-active gophers."),
-  mkInt("redtail", "foxsquirrel", 5e-4, 1e-3, 0.2, "Diurnal squirrels."),
-  mkInt("redtail", "fencelizard", 6e-4, 3e-4, 0.1, "Basking lizards."),
+  mkInt("redtail", "vole", 1.2e-3, 4e-4, 0.18),
+  mkInt("redtail", "gopher", 9e-4, 6e-4, 0.2),
+  mkInt("redtail", "foxsquirrel", 5e-4, 1e-3, 0.2),
+  mkInt("redtail", "fencelizard", 6e-4, 3e-4, 0.1),
 
   // Great horned owl
-  mkInt("owl", "deermouse", 1.2e-3, 4e-4, 0.18, "Nocturnal rodent hunting."),
-  mkInt("owl", "vole", 1e-3, 4e-4, 0.18, "Voles at night."),
-  mkInt("owl", "brushrabbit", 6e-4, 1.5e-3, 0.28, "Rabbits are prime owl prey."),
-  mkInt("owl", "skunk", 4e-4, 5e-3, 0.12, "Owls notoriously take skunks (poor sense of smell)."),
+  mkInt("owl", "deermouse", 1.2e-3, 4e-4, 0.18),
+  mkInt("owl", "vole", 1e-3, 4e-4, 0.18),
+  mkInt("owl", "brushrabbit", 6e-4, 1.5e-3, 0.28),
+  mkInt("owl", "skunk", 4e-4, 5e-3, 0.12),
 
   // Raccoon — nest/forest-floor predator
-  mkInt("raccoon", "salamander", 5e-4, 2e-4, 0.06, "Forages leaf litter and creek margins."),
-  mkInt("raccoon", "fencelizard", 3e-4, 3e-4, 0.06, "Opportunistic."),
+  mkInt("raccoon", "salamander", 5e-4, 2e-4, 0.06),
+  mkInt("raccoon", "fencelizard", 3e-4, 3e-4, 0.06),
 
   // Skunk — mostly insects (low here) plus small vertebrates
-  mkInt("skunk", "salamander", 4e-4, 2e-4, 0.06, "Forest-floor foraging."),
-  mkInt("skunk", "deermouse", 2e-4, 3e-4, 0.08, "Occasional rodent."),
+  mkInt("skunk", "salamander", 4e-4, 2e-4, 0.06),
+  mkInt("skunk", "deermouse", 2e-4, 3e-4, 0.08),
 ];
 
 // Exploitative competition (shared resources), symmetric.
 export const COMPETITIONS: Competition[] = [
-  mkComp("vole", "gopher", 0.3, "Both graze grassland forbs/roots."),
-  mkComp("deermouse", "foxsquirrel", 0.15, "Overlap on seeds/mast in the forest."),
-  mkComp("grayfox", "raccoon", 0.12, "Overlap on small prey and fruit."),
-  mkComp("grayfox", "skunk", 0.1, "Shared rodent/insect resources."),
-  mkComp("raccoon", "skunk", 0.2, "Omnivore overlap in developed/edge zones."),
-  mkComp("redtail", "owl", 0.3, "Day/night raptors sharing the same rodent base."),
+  mkComp("vole", "gopher", 0.3),
+  mkComp("deermouse", "foxsquirrel", 0.15),
+  mkComp("grayfox", "raccoon", 0.12),
+  mkComp("grayfox", "skunk", 0.1),
+  mkComp("raccoon", "skunk", 0.2),
+  mkComp("redtail", "owl", 0.3),
 ];
 
 function mkInt(
@@ -423,7 +406,6 @@ function mkInt(
   attackRate: number,
   handlingTime: number,
   efficiency: number,
-  notes: string,
 ): Interaction {
   return {
     predatorId,
@@ -431,12 +413,11 @@ function mkInt(
     attackRate: { value: attackRate, source: LIT_PREDATION },
     handlingTime: { value: handlingTime, source: LIT_PREDATION },
     efficiency: { value: efficiency, source: LIT_PREDATION },
-    notes,
   };
 }
 
-function mkComp(aId: string, bId: string, strength: number, notes: string): Competition {
-  return { aId, bId, strength: { value: strength, source: LIT_VITALRATES }, notes };
+function mkComp(aId: string, bId: string, strength: number): Competition {
+  return { aId, bId, strength: { value: strength, source: LIT_VITALRATES } };
 }
 
 /** Lookup map for O(1) species access by id — single source of truth. */

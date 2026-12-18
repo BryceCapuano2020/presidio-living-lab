@@ -31,7 +31,7 @@ function CopyLinkButton() {
     }
   };
   return (
-    <button className="btn" onClick={onClick} title="Copy a shareable link to this exact moment">
+    <button className="btn" onClick={onClick} title="Copy link">
       <LinkIcon size={13} /> {copied ? "Copied" : "Link"}
     </button>
   );
@@ -41,7 +41,7 @@ function CopyLinkButton() {
 function TourButton() {
   const startTour = useSim((s) => s.startTour);
   return (
-    <button className="btn tour-launch" onClick={() => startTour("cascade")} title="Take the guided tour">
+    <button className="btn tour-launch" onClick={() => startTour("cascade")} title="Tour">
       <TourIcon size={13} /> Tour
     </button>
   );
@@ -66,7 +66,6 @@ export function ControlPanel() {
     <div className="control-bar">
       <div className="brand">
         <div className="brand-title">Presidio Living Lab</div>
-        <div className="brand-sub">Ecological simulation · San Francisco</div>
       </div>
 
       <div className="clock">
@@ -98,7 +97,7 @@ export function ControlPanel() {
       </div>
 
       <LabeledSlider
-        label={`Speed · ${daysPerSecond} days/s`}
+        label={`Speed ${daysPerSecond} d/s`}
         value={daysPerSecond}
         min={1}
         max={60}
@@ -107,7 +106,7 @@ export function ControlPanel() {
       />
 
       <LabeledSlider
-        label={`Human traffic · ${Math.round(humanIntensity * 100)}%`}
+        label={`Human traffic ${Math.round(humanIntensity * 100)}%`}
         value={humanIntensity}
         min={0}
         max={3}

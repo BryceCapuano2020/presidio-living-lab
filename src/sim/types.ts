@@ -92,9 +92,6 @@ export interface SpeciesParams {
     /** Park-wide individuals present in the off-season (often ~0). */
     parkLow: number;
   };
-
-  /** Notes shown in the inspector. */
-  notes: string;
 }
 
 /** A directed trophic interaction: predator eats prey. */
@@ -107,7 +104,6 @@ export interface Interaction {
   handlingTime: Cited<number>;
   /** Assimilation/conversion efficiency 0..1 (prey biomass -> predator growth). */
   efficiency: Cited<number>;
-  notes: string;
 }
 
 /** Inter-species competition (shared resource), symmetric coefficient. */
@@ -116,7 +112,6 @@ export interface Competition {
   bId: string;
   /** Competition coefficient 0..1. */
   strength: Cited<number>;
-  notes: string;
 }
 
 export interface HabitatPatch {

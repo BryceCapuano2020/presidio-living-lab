@@ -58,7 +58,7 @@ function HabitatBar({ state }: { state: SpeciesState }) {
 
 function Source({ source }: { source: Citation }) {
   const inner = (
-    <span className="cite" title={source.note}>
+    <span className="cite">
       {source.label}
     </span>
   );
@@ -116,7 +116,7 @@ export function InspectorPanel() {
   if (!id) {
     return (
       <div className="inspector empty">
-        <p>Select a species to see its population math, food-web links, and sources.</p>
+        <p>Select a species</p>
       </div>
     );
   }
@@ -150,14 +150,14 @@ export function InspectorPanel() {
       key: `eats-${i.preyId}`,
       kind: "eats" as LinkKind,
       otherId: i.preyId,
-      meta: `a=${i.attackRate.value.toExponential(1)} · e=${i.efficiency.value}`,
+      meta: `a=${i.attackRate.value.toExponential(1)}, e=${i.efficiency.value}`,
       source: i.efficiency.source,
     })),
     ...asPrey.map((i) => ({
       key: `eaten-${i.predatorId}`,
       kind: "eaten-by" as LinkKind,
       otherId: i.predatorId,
-      meta: i.notes ?? "",
+      meta: "",
     })),
     ...competes.map((c) => {
       const otherId = c.aId === id ? c.bId : c.aId;
@@ -199,8 +199,6 @@ export function InspectorPanel() {
         </div>
       </header>
 
-      <p className="insp-notes">{sp.notes}</p>
-
       <div className="insp-bignum">
         <div>
           <div className="bignum">{Math.round(N).toLocaleString()}</div>
@@ -218,12 +216,12 @@ export function InspectorPanel() {
       <button
         className="pop-chart-expand"
         onClick={() => setChartExpanded(true)}
-        title="Open full chart"
+        title="Expand chart"
         aria-label="Expand population chart"
       >
         <PopulationChart series={series} />
         <span className="pop-chart-expand-hint">
-          <ExpandIcon size={12} /> Expand chart
+          <ExpandIcon size={12} /> Expand
         </span>
       </button>
 
@@ -231,17 +229,13 @@ export function InspectorPanel() {
       <ValidationSection key={`${id}-validation`} speciesId={id} />
 
       {st && (
-        <CollapsibleSection key={`${id}-habitat`} title="Where it lives now" defaultOpen className="insp-collapsible">
+        <CollapsibleSection key={`${id}-habitat`} title="Habitat" defaultOpen className="insp-collapsible">
           <HabitatBar state={st} />
         </CollapsibleSection>
       )}
 
-      <CollapsibleSection key={`${id}-math`} title="The math right now" defaultOpen className="insp-collapsible">
+      <CollapsibleSection key={`${id}-math`} title="Math" defaultOpen className="insp-collapsible">
         <div className="insp-section-inner">
-          <p className="insp-hint">
-            Live decomposition of dN/dt. Each row is a term in the differential equation, with the
-            numbers from this exact timestep substituted in.
-          </p>
           <table className="flux-table">
             <tbody>
               {sortedFlux.map((f, idx) => {
@@ -269,7 +263,7 @@ export function InspectorPanel() {
         </div>
       </CollapsibleSection>
 
-      <CollapsibleSection key={`${id}-whatif`} title="What-if: rewrite the ecology" defaultOpen className="insp-collapsible">
+      <CollapsibleSection key={`${id}-whatif`} title="What if" defaultOpen className="insp-collapsible">
         <div className="insp-section-inner">
           <LabeledSlider
             label={`Starting pop ×${n0Factor.toFixed(2)}`}
@@ -280,7 +274,7 @@ export function InspectorPanel() {
             onChange={(v) => setN0Factor(id, v)}
           />
           <LabeledSlider
-            label={`Carrying capacity ×${kFactor.toFixed(2)} — ${Math.round(sp.K.value * kFactor).toLocaleString()} max`}
+            label={`Carrying capacity ×${kFactor.toFixed(2)} (${Math.round(sp.K.value * kFactor).toLocaleString()})`}
             value={kFactor}
             min={0.2}
             max={3}
@@ -295,9 +289,6 @@ export function InspectorPanel() {
             step={0.05}
             onChange={(v) => setRFactor(id, v)}
           />
-          <p className="insp-hint">
-            Try halving the coyote's capacity and watch mesopredators rebound — a trophic cascade.
-          </p>
         </div>
       </CollapsibleSection>
 

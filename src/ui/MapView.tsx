@@ -39,24 +39,8 @@ const BASEMAP_STYLE: maplibregl.StyleSpecification = {
       tileSize: 256,
       attribution: "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
     },
-    labels: {
-      type: "raster",
-      tiles: [
-        "https://basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png",
-      ],
-      tileSize: 256,
-      attribution: "© OpenStreetMap contributors © CARTO",
-    },
   },
-  layers: [
-    { id: "satellite", type: "raster", source: "satellite" },
-    {
-      id: "labels",
-      type: "raster",
-      source: "labels",
-      paint: { "raster-opacity": 0.85 },
-    },
-  ],
+  layers: [{ id: "satellite", type: "raster", source: "satellite" }],
 };
 
 export function MapView() {
@@ -259,18 +243,13 @@ function MapPopup({ picked, onClose }: { picked: Picked; onClose: () => void }) 
           <span className={`badge ${trend}`}>{trend}</span>
         </div>
         <p className="popup-line">
-          One of <strong>{N.toLocaleString()}</strong> {sp.commonName.toLowerCase()} in the
-          Presidio right now.
+          <strong>{N.toLocaleString()}</strong>
           {N > AGENT_CAP && (
-            <span className="popup-scale">
-              {" "}
-              Each dot represents ~{Math.max(1, Math.round(N / AGENT_CAP))} individuals.
-            </span>
+            <span className="popup-scale"> ~{Math.max(1, Math.round(N / AGENT_CAP))} per dot</span>
           )}
         </p>
-        <p className="popup-note">{sp.notes}</p>
         <button className="popup-action" onClick={() => selectSpecies(sp.id)}>
-          Open the math in the inspector →
+          Inspect →
         </button>
       </div>
     );
@@ -293,13 +272,13 @@ function MapPopup({ picked, onClose }: { picked: Picked; onClose: () => void }) 
         <div>
           <div className="popup-title">{patch.label}</div>
           <div className="popup-sci">
-            {HABITAT_LABEL[patch.type]} · {patch.areaHa} ha
+            {HABITAT_LABEL[patch.type]}, {patch.areaHa} ha
           </div>
         </div>
       </div>
       {users.length > 0 && (
         <>
-          <div className="popup-subhead">Habitat for</div>
+          <div className="popup-subhead">Species</div>
           <div className="popup-users">
             {users.map((s) => (
               <button
